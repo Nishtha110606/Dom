@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Explorer Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>🚀 DOM Explorer Task Manager</h1>
+            <button id="themeToggle">🌙 Toggle Theme</button>
+        </header>
+
+        <!-- Task Creation Section -->
+
+        <section>
+
+            <h2>Create New Task</h2>
+
+            <form id="taskForm">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter Task Title..."
+                    value="Default Value"
+                    required
+                >
+
+                <select id="category">
+                    <option value="Work">💼 Work</option>
+                    <option value="Study">📚 Study</option>
+                    <option value="Personal">🏠 Personal</option>
+                    <option value="Health">💪 Health</option>
+                </select>
+
+                <button type="submit">
+                    ➕ Add Task
+                </button>
+
+            </form>
+
+            <div class="attribute-demo">
+
+                <button id="showDifference">
+                    Show Attribute vs Property
+                </button>
+
+                <p id="differenceOutput"></p>
+
+            </div>
+
+        </section>
+
+        <!-- Stats Section -->
+
+        <section>
+
+            <h2>📊 Dashboard</h2>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <h3>Total Tasks</h3>
+                    <span id="totalTasks">0</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Completed</h3>
+                    <span id="completedTasks">0</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <span id="pendingTasks">0</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Search -->
+
+        <section>
+
+            <h2>🔍 Search Tasks</h2>
+
+            <input
+                type="text"
+                id="searchTask"
+                placeholder="Search by task name..."
+            >
+
+        </section>
+
+        <!-- Tasks Container -->
+
+        <section>
+
+            <h2>📝 My Tasks</h2>
+
+            <div id="taskContainer"></div>
+
+        </section>
+
+        <!-- Event Propagation Section -->
+
+        <section>
+
+            <h2>🎯 Event Bubbling & Capturing Demo</h2>
+
+            <p>
+                Open Console and click Child Button
+                to see Event Capturing & Bubbling.
+            </p>
+
+            <div id="grandparent" class="box">
+
+                Grandparent
+
+                <div id="parent" class="box">
+
+                    Parent
+
+                    <br><br>
+
+                    <button id="childBtn">
+                        Child Button
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Browser Rendering Pipeline -->
+
+        <section>
+
+            <h2>🌐 Browser Rendering Pipeline</h2>
+
+            <div class="pipeline">
+
+                <div>HTML</div>
+
+                <span>↓</span>
+
+                <div>Parsing</div>
+
+                <span>↓</span>
+
+                <div>Tokenization</div>
+
+                <span>↓</span>
+
+                <div>DOM Tree</div>
+
+                <span>+</span>
+
+                <div>CSS</div>
+
+                <span>↓</span>
+
+                <div>CSSOM Tree</div>
+
+                <span>↓</span>
+
+                <div>Render Tree</div>
+
+            </div>
+
+        </section>
+
+        <!-- README Concepts Section -->
+
+        <section>
+
+            <h2>📖 DOM Concepts Used</h2>
+
+            <ul>
+
+                <li>✔ DOM Manipulation</li>
+                <li>✔ createElement()</li>
+                <li>✔ append()</li>
+                <li>✔ remove()</li>
+                <li>✔ replaceWith()</li>
+                <li>✔ Event Handling</li>
+                <li>✔ Event Delegation</li>
+                <li>✔ Event Bubbling</li>
+                <li>✔ Event Capturing</li>
+                <li>✔ Attributes vs Properties</li>
+                <li>✔ Dataset API</li>
+                <li>✔ Theme Toggle</li>
+                <li>✔ Local Storage</li>
+
+            </ul>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

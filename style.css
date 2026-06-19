@@ -1,0 +1,395 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+    --bg:#0a0a0a;
+    --card:#141414;
+    --card-hover:#1f1f1f;
+    --text:#f5f5f5;
+    --border:#2c2c2c;
+
+    --primary:#e5e5e5;
+    --secondary:#a3a3a3;
+
+    --green:#22c55e;
+    --red:#ef4444;
+    --orange:#f59e0b;
+
+    --shadow:rgba(0,0,0,.45);
+}
+
+html[data-theme="light"]{
+    --bg:#f8fafc;
+    --card:#ffffff;
+    --card-hover:#f1f5f9;
+    --text:#111827;
+    --border:#dbeafe;
+
+    --primary:#2563eb;
+    --secondary:#64748b;
+
+    --shadow:rgba(15,23,42,.08);
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    transition:.4s ease;
+}
+
+html[data-theme="light"] body{
+    background:linear-gradient(135deg,#dbeafe,#f8fafc);
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:30px;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+header h1{
+    font-size:2.3rem;
+    font-weight:700;
+    letter-spacing:-1px;
+    color:var(--primary);
+}
+
+#themeToggle{
+    background:var(--card);
+    color:var(--text);
+    border:1px solid var(--border);
+    padding:12px 20px;
+    border-radius:12px;
+    font-weight:600;
+    transition:.3s;
+}
+
+#themeToggle:hover{
+    background:var(--card-hover);
+    transform:translateY(-2px);
+}
+
+section{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 10px 30px var(--shadow);
+}
+
+html[data-theme="light"] section{
+    background:rgba(255,255,255,.8);
+}
+
+section h2{
+    margin-bottom:20px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input,
+select{
+    padding:14px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    outline:none;
+    font-size:15px;
+}
+
+button{
+    cursor:pointer;
+}
+
+form button{
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    background:linear-gradient(
+        135deg,
+        var(--purple),
+        var(--cyan)
+    );
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    transition:.3s;
+}
+
+form button:hover{
+    transform:translateY(-2px);
+}
+
+.attribute-demo{
+    margin-top:20px;
+}
+
+.attribute-demo button{
+    background:var(--purple);
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+}
+
+#differenceOutput{
+    margin-top:15px;
+    line-height:1.8;
+}
+
+/* DASHBOARD */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.stat-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:25px;
+    text-align:center;
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.stat-card span{
+    display:block;
+    margin-top:10px;
+    font-size:2.2rem;
+    font-weight:700;
+    color:var(--primary);
+}
+
+/* SEARCH */
+
+#searchTask{
+    width:100%;
+}
+
+/* TASKS */
+
+#taskContainer{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fill,minmax(320px,1fr));
+    gap:20px;
+}
+
+.task-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px;
+    transition:.3s;
+}
+
+.task-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--primary);
+}
+
+.task-title{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.task-category{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:50px;
+    background:rgba(255,255,255,.08);
+    color:var(--secondary);
+    font-size:13px;
+    margin-bottom:15px;
+}
+
+.task-actions{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.edit{
+    background:#404040;
+}
+
+.complete{
+    background:#16a34a;
+}
+
+.delete{
+    background:#dc2626;
+}
+
+.edit,
+.complete,
+.delete{
+    color:white;
+    border:none;
+    padding:10px 14px;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.edit:hover,
+.complete:hover,
+.delete:hover{
+    transform:translateY(-2px);
+}
+
+.completed{
+    opacity:.7;
+}
+
+.completed .task-title{
+    text-decoration:line-through;
+}
+
+.completed::after{
+    content:"✓ Completed";
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:var(--green);
+    color:white;
+    font-size:12px;
+    padding:6px 10px;
+    border-radius:30px;
+}
+
+/* EVENT DEMO */
+
+.box{
+    border:2px solid var(--purple);
+    border-radius:15px;
+    padding:25px;
+    margin:15px;
+    text-align:center;
+}
+
+#grandparent{
+    background:rgba(139,92,246,.15);
+}
+
+#parent{
+    background:rgba(6,182,212,.15);
+}
+
+#childBtn{
+    border:none;
+    padding:12px 18px;
+    border-radius:10px;
+    background:linear-gradient(
+        135deg,
+        var(--purple),
+        var(--cyan)
+    );
+    color:white;
+    margin-top:10px;
+}
+
+/* PIPELINE */
+
+.pipeline{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+}
+
+.pipeline div{
+    background:#1f1f1f;
+    color:#f5f5f5;
+    border:1px solid #333;
+    padding:12px 18px;
+    border-radius:12px;
+}
+
+html[data-theme="light"] .pipeline div{
+    background:#ffffff;
+    color:#111827;
+    border:1px solid #dbeafe;
+}
+
+.pipeline span{
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* DOM CONCEPTS */
+
+ul{
+    padding-left:20px;
+}
+
+ul li{
+    margin-bottom:10px;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:var(--purple);
+    border-radius:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .container{
+        padding:15px;
+    }
+
+    header{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+
+    header h1{
+        font-size:1.8rem;
+    }
+
+    #taskContainer{
+        grid-template-columns:1fr;
+    }
+
+    .task-actions{
+        flex-direction:column;
+    }
+
+    .pipeline{
+        flex-direction:column;
+    }
+}
